@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sua size_drift track 3 doan frame 10-19 (chieu dai tang 4.35 -> 5.44 m)
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chinh lai calibration cam03 tu frame 8-19 (1.10 deg; xe do lech 18.71 px)
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sua yaw_flip track 2 (f6-9) va ID swap track 4 <-> 6 tai frame 12 (84 m/s)
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (xe chay lech 12.48 px vs xe do 1.93 px)
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m f0-19) va xoa box ma track 90 (f4-11; 0 pts LiDAR)
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,0,0,,Release,

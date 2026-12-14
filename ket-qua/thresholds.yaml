@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm VPTT. Mỗi dòng một lý do lấy từ track_health_01..04.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: 3 frame liên tiếp (0.3s ở 10Hz) loại nhiễu 1-2 frame đơn lẻ trên các track sạch seq 01..04
+moving_px: 6.0          # lý do: ở seq 02 sạch, chênh lệch moving-static theo camera tối đa 1.46 px; đặt 6.0 px bắt lệch đồng bộ 9.7 px ở seq 03 cam05
+moving_speed_ms: 1.5    # lý do: 25/41 track xe đỗ có speed_ms <= 0.75 m/s, 16/41 track xe chạy >= 6.77 m/s; khoảng trống 0.75-6.77 tách sạch tại 1.5 m/s
+size_cv: 0.05           # lý do: 40/41 track có size_cv <= 0.021 (38/41 bằng 0.0); tách riêng outlier 0.1111 ở seq 01 track 3
+yaw_jump_deg: 90        # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg; 90 deg bắt gọn pha lật 180.0 deg ở seq 03 track 2
+v_max_car_ms: 30        # lý do: tốc độ thực tế tối đa trong 41 track là 13.36 m/s (seq 01 track 10); 30 m/s (>108 km/h) bắt ID swap 84 m/s ở seq 03
+no_support_frames: 3    # lý do: 40/41 track có >= 10 điểm LiDAR liên tục; 3 frame liên tiếp (0.3s) bắt box ma 8 frame ở seq 04 track 90
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, floating, point_drop]

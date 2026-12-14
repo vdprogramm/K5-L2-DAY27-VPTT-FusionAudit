@@ -24,7 +24,7 @@ DEFAULTS = {
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
-    "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
+    "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support", "floating", "point_drop"],
 }
 RULES = {}
 
@@ -204,19 +204,36 @@ def no_support(ctx):
     return out
 
 
-def rule_template(ctx):
-    """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
-
-    ctx["tracks"][tid] -> list of per-frame dicts (x y z l w h yaw frame t);
-    ctx["residuals"] -> list of {frame, cam, track_id, px, moving}; ctx["th"] -> thresholds.
-    Return a list of flag(ctx, kind, rule_name, value, cam, track_id, frame_from, frame_to).
-    Example idea: cuboid bottom floating > 0.3 m above the ground plane z = -1.8.
-    """
+@rule("floating")
+def floating(ctx):
+    """Branch B: cuboid bottom floating > 0.3 m above the ground plane z = -1.8."""
     out = []
     for tid, rows in ctx["tracks"].items():
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
         for start, end in runs(bad):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Branch B: sudden drop of LiDAR points inside cuboid (< 25% of track median for >= 2 frames)."""
+    out, clouds = [], {}
+    for tid, rows in ctx["tracks"].items():
+        counts = []
+        for row in rows:
+            if row["frame"] not in clouds:
+                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+            cloud = clouds[row["frame"]]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+            counts.append((row["frame"], points_in_box(above_floor, row)))
+        med = float(np.median([c for _, c in counts])) if counts else 0.0
+        if med < 20:
+            continue
+        bad = [f for f, c in counts if c < 0.25 * med]
+        for start, end in runs(bad, min_len=2):
+            worst = min(c for f, c in counts if start <= f <= end)
+            out.append(flag(ctx, "support", "point_drop", f"{worst} pts vs med {med:.0f}", "", tid, start, end))
     return out
 
 

@@ -1,0 +1,14 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,1,cam03,P1,Kiem moc truoc buoc nhay calib_step cam03 (f8-19),Xe do track 1 khop 1.37 px (trung vi f0-7); chua lech calib
+sequence_01,10,1,cam03,P1,Xac nhan co calib_step cam03 f8-19 tren xe do,Xe do track 1 lech ~18.7 px (trung vi f8-19); cung muc lech voi xe chay
+sequence_01,10,7,cam03,P1,So sanh xe chay voi xe do tren cam03 f10 de tach calib vs sync,Xe chay track 7 lech ~20.5 px tuong duong xe do; xac nhan loi calibration (SNS)
+sequence_01,10,3,cam01,P1,Xac nhan co size_drift track 3 f10-19 (25%),Chieu dai cuboid tang tu 4.35 m (f0-9) len 5.44 m (f10-19); duoi box vuot qua than xe (LBL)
+sequence_02,10,1,cam01,P2,Kiem mau sequence_02 sach (0 co) voi xe do,Track 1 khop (trung vi cam01 xe do 1.70 px); khong thay lech calib/sync
+sequence_02,10,7,cam05,P2,Kiem mau sequence_02 sach (0 co) voi xe chay,Track 7 khop (trung vi cam05 xe chay 2.50 px); khong thay lech dong bo
+sequence_03,4,1,cam05,P3,So sanh xe do tren cam05 f0-9 khi co moving_only bao,Xe do track 1 khop anh (trung vi cam05 f0-9 xe do 1.93 px)
+sequence_03,4,10,cam05,P3,Xac nhan co moving_only cam05 f0-9 tren xe chay,Xe chay track 10 lech manh (trung vi cam05 f0-9 xe chay 12.48 px); xac nhan lech dong bo (SNS/PRC)
+sequence_03,6,2,cam01,P3,Xac nhan co yaw_flip track 2 f6-9,Dau cuboid lat nguoc 180 deg (tu -180 deg sang 0 deg tai f6-9) roi quay lai -180 deg o f10 (LBL)
+sequence_03,12,4,cam01,P3,Xac nhan co implied_speed 84 m/s track 4 f11-12,Track 4 nhay vi tri tu (23.03; 5.38) sang (31.48; 5.32); doi cho ID voi track 6 (LBL)
+sequence_03,12,6,cam01,P3,Xac nhan co implied_speed 84 m/s track 6 f11-12,Track 6 nhay vi tri tu (31.54; 5.33) sang (23.09; 5.30); xac nhan ID swap 4 <-> 6 (LBL)
+sequence_04,5,5,cam01,P4,Xac nhan co size_plausible track 5 f0-19 (l=9.50 m),Cuboid dai 9.50 m gap doi chieu dai xe con binh thuong (4.2-4.8 m); median_residual=8.5 px (LBL)
+sequence_04,6,90,cam01,P4,Xac nhan co no_support track 90 f4-11 (< 10 pts),Khung cuboid tai (22.0; -9.0) co 0 diem LiDAR va khong co xe tren anh; box ma (MDL/LBL)
