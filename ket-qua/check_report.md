@@ -12,11 +12,11 @@
 | floating (Nhánh B) | 01..04 | 0 | 0 | 0 | 0 | — | `z_bottom` toàn bộ trong `[-1.90, -1.71] m` |
 | point_drop (Nhánh B) | 01..04 | 0 | 0 | 0 | 0 | — | Không có track nào tụt điểm đột ngột (< 25% trung vị) |
 
-*(Tổng cộng 8 cờ từ 6 luật mặc định, đã xem và xác nhận đúng 8/8, cộng 2 lượt mở kiểm chứng thêm trên `sequence_02` và `sequence_01` frame 7; tổng quỹ đã dùng: `13 / 30` lượt.)*
+*(Tổng cộng 8 cờ từ 6 luật mặc định trên `sequence_01..04`, đã xem và xác nhận đúng 8/8; cộng thêm 5 lượt mở ảnh đối chứng gồm 1 lượt mốc trước bước nhảy `sequence_01` f7 `cam03`, 1 lượt so sánh xe chạy `sequence_01` f10 `cam03`, 2 lượt kiểm mẫu sạch `sequence_02`, và 1 lượt so sánh xe đỗ `sequence_03` f4 `cam05` — tổng `13` lượt cho `sequence_01..04`; sau khi cộng thêm `4` lượt kiểm chứng hold-out `sequence_05`, tổng quỹ cả đợt là `17 / 30` lượt, tối đa `2` lượt/track và `5` lượt/sequence.)*
 
 ## Sequence sạch và kiểm tra độ chặt ngưỡng
 
-- **`sequence_02` (0 cờ):** Toàn bộ 10 track có `size_cv = 0.0`, `max_yaw_jump_deg = 0.0°`, `speed_ms <= 13.06 m/s`, và độ lệch hình chiếu trung vị mọi camera đều dưới `3.06 px` (`<= 0.18°`). Hai lượt mở kiểm chứng trên `cam01` (xe đỗ track 1: `1.70 px`) và `cam05` (xe chạy track 7: `2.50 px`) xác nhận sequence sạch thật, **không phải do ngưỡng quá lỏng**.
+- **`sequence_02` (0 cờ):** Toàn bộ 10 track có `size_cv = 0.0`, `max_yaw_jump_deg = 0.0°`, `speed_ms <= 13.06 m/s`, và độ lệch hình chiếu trung vị mọi camera đều dưới `3.06 px` (`<= 0.18°`), chênh lệch `xe chạy − xe đỗ` tối đa `1.46 px`. Hai lượt mở kiểm chứng trên `cam01` (xe đỗ track 1: `1.70 px`) và `cam05` (xe chạy track 7: `2.50 px`) xác nhận sequence sạch thật, **không phải do ngưỡng quá lỏng**; do đó nhóm **giữ nguyên bộ ngưỡng** (`calib_min_frames = 3`, `moving_px = 6.0`, `size_cv = 0.05`) mà không nới hay siết thêm.
 
 ## Bảng độ lệch trung vị xe đỗ / xe chạy theo camera (Nhánh B)
 
@@ -37,5 +37,5 @@
 
 ## Phân biệt đồng bộ và calibration
 
-- **Calibration (`sequence_01`, `cam03`, frame 8–19):** Xe đỗ lệch `18.71 px` (tăng vọt từ `1.37 px` ở f0–7) và xe chạy lệch `20.53 px` (tăng từ `2.89 px`). Cả hai nhóm lệch gần như nhau (~19 px ≈ `1.10°` với `fx = 1000 px`), đặc trưng của **lệch ngoại tham số camera (`SNS`)**.
-- **Đồng bộ thời gian (`sequence_03`, `cam05`, frame 0–9):** Xe đỗ khớp ảnh với trung vị `1.93 px`, trong khi xe chạy lệch `12.48 px` (chênh `10.55 px`, `moving-static = 9.7 px`). Độ lệch chỉ xuất hiện ở xe di chuyển nên là **lệch đồng bộ thời gian (`SNS` / `PRC`)**.
+- **Calibration (`sequence_01`, `cam03`, frame 8–19):** Xe đỗ (nhóm track `2, 4, 5, 6` khả kiến trên `cam03`) lệch `18.71 px` (tăng vọt từ `1.37 px` ở f0–7) và xe chạy lệch `20.53 px` (tăng từ `2.89 px`). Cả hai nhóm lệch gần như nhau (~19 px ≈ `1.10°` với `fx = 1000 px`), đặc trưng của **lệch ngoại tham số camera (`SNS`)**.
+- **Đồng bộ thời gian (`sequence_03`, `cam05`, frame 0–9):** Xe đỗ khớp ảnh với trung vị `1.93 px`, trong khi xe chạy lệch `12.48 px` (hiệu hai trung vị gộp f0–9 là `+10.55 px`; trung vị của hiệu `moving − static` tính từng frame trong `moving_only` là `9.7 px`). Độ lệch chỉ xuất hiện ở xe di chuyển nên là **lệch đồng bộ thời gian (`SNS` / `PRC`)**.

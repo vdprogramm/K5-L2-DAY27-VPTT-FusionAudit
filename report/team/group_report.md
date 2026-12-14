@@ -10,7 +10,7 @@
 
 - Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml` (`calib_deg = 0.5`, `calib_min_frames = 3`, `moving_px = 6.0`, `moving_speed_ms = 1.5`, `size_cv = 0.05`, `yaw_jump_deg = 90`, `v_max_car_ms = 30`, `no_support_frames = 3`).
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (8/8 cờ đúng, 0 cờ sai; `sequence_02` sạch thật với trung vị `1.60–3.06 px`).
-- Quỹ lượt mở ảnh đã dùng: `17 / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`, tối đa 3 lượt/track và 4 lượt/sequence).
+- Quỹ lượt mở ảnh đã dùng: `17 / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`, tối đa `2` lượt/track và `5` lượt/sequence — nằm trong giới hạn ≤ 3 lượt/track và ≤ 10 lượt/sequence).
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -24,7 +24,7 @@ Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27
 
 Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-- **Release:** Toàn bộ `sequence_02` (`cam01`, `cam03`, `cam05`); `cam05` của `sequence_01` và `sequence_05`; phần cảm biến `cam01`/`cam03` của `sequence_03`, `sequence_04`, `cam03` của `sequence_05`.
+- **Release:** Toàn bộ `sequence_02` (`cam01`, `cam03`, `cam05`); phần cảm biến `cam01`/`cam05` của `sequence_01`; phần cảm biến `cam01`/`cam03` của `sequence_03`; phần cảm biến `cam01`/`cam03`/`cam05` của `sequence_04`; phần cảm biến `cam03`/`cam05` của `sequence_05`.
 - **Rework:**
   - `sequence_01`: `cam03` từ frame 8–19 (`calib_step = 1.10 deg`, `SNS`) và `track 3` frame 10–19 (`size_drift +25%`, `LBL`).
   - `sequence_03`: `cam05` frame 0–9 (`moving_only = 9.7 px`, `SNS`/`PRC`), `track 2` frame 6–9 (`yaw_flip 180°`, `LBL`), `track 4 & 6` frame 11–12 (`implied_speed 84 m/s` ID swap, `LBL`).

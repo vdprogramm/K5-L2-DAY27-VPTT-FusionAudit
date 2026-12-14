@@ -16,7 +16,7 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: `ket-qua/qc6.csv` (12 dòng `camera × sequence`), `ket-qua/decision.md`, `ket-qua/check_report.md`, `ket-qua/flags_04.csv` (2/2 cờ đúng), `report/team/group_report.md`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: `ket-qua/qc6.csv` (15 dòng `camera × sequence` cho `sequence_01..05`, đồng bộ điều kiện cảm biến vs cuboid 3D), `ket-qua/decision.md`, `ket-qua/check_report.md` (đối soát lại tổng quỹ `13` lượt cho `sequence_01..04` + `4` lượt hold-out `sequence_05` = `17/30` lượt, tối đa `2` lượt/track và `5` lượt/sequence), `ket-qua/flags_04.csv` (2/2 cờ đúng), `ket-qua/audit_log.csv` (2 lượt của `P4` trên `sequence_04`), và rà soát nhất quán `report/team/group_report.md`.
 
 ## 4. Exit ticket (3 câu)
 
