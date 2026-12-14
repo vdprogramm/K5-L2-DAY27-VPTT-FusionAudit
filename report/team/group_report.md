@@ -16,7 +16,7 @@
 
 Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
 
-- Hiện chưa có dữ liệu `day27_holdout_seq05.zip` từ coach; toàn bộ `sequence_05` tạm xếp **Hold** (`sync_signature=chua_kiem`) và sẽ chạy `fusion_checks_l2.py` đúng 1 lần ngay sau khi nhận gói hold-out.
+- Đợt thực hành này chỉ có 4 sequence (`sequence_01..04`), **không có `sequence_05`**; `ket-qua/flags_holdout.csv` giữ nguyên header rỗng (0 cờ).
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -27,7 +27,6 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
   - `sequence_01`: `cam03` từ frame 8–19 (`calib_step = 1.10 deg`, `SNS`) và `track 3` frame 10–19 (`size_drift +25%`, `LBL`).
   - `sequence_03`: `cam05` frame 0–9 (`moving_only = 9.7 px`, `SNS`/`PRC`), `track 2` frame 6–9 (`yaw_flip 180°`, `LBL`), `track 4 & 6` frame 11–12 (`implied_speed 84 m/s` ID swap, `LBL`).
   - `sequence_04`: `track 5` frame 0–19 (`l = 9.50 m`, `LBL`) và `track 90` frame 4–11 (`0` điểm LiDAR, `MDL`/`LBL`).
-- **Hold:** `sequence_05` chờ chạy kiểm tra hold-out một lần sau tag `lock-d27`.
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 

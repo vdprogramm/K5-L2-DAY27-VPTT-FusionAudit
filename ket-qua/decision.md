@@ -11,7 +11,6 @@
 | sequence_03 | `cam01`, `cam03` (mặt cảm biến) | **Release** | `cam01`: đỗ `2.19 px`, chạy `1.71 px`; `cam03`: đỗ `2.05 px`, chạy `2.23 px` | — |
 | sequence_04 | `track 5` (f0–19), `track 90` (f4–11) | **Rework** (`LBL` / `MDL`) | `track 5` `l = 9.50 m` (`median_residual = 8.5 px`); `track 90` có `0` điểm LiDAR trong 8 frame | Sửa kích thước `track 5` về phạm vi xe con `[3.0, 6.0] m` và xóa box ma `track 90` |
 | sequence_04 | `cam01`, `cam03`, `cam05` (mặt cảm biến) | **Release** | Độ lệch trung vị xe đỗ/chạy mọi camera `1.79–3.08 px` | — |
-| sequence_05 | Toàn bộ sequence 05 (hold-out) | **Hold** (`chua_kiem`) | Chưa nhận gói `day27_holdout_seq05.zip` từ coach sau tag `lock-d27` | Giải nén `sequence_05`, chạy `fusion_checks_l2.py` đúng 1 lần và rà cờ trước khi mở khóa |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.
