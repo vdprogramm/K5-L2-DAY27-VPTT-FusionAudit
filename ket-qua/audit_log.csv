@@ -12,3 +12,7 @@ sequence_03,12,4,cam01,P3,Xac nhan co implied_speed 84 m/s track 4 f11-12,Track 
 sequence_03,12,6,cam01,P3,Xac nhan co implied_speed 84 m/s track 6 f11-12,Track 6 nhay vi tri tu (31.54; 5.33) sang (23.09; 5.30); xac nhan ID swap 4 <-> 6 (LBL)
 sequence_04,5,5,cam01,P4,Xac nhan co size_plausible track 5 f0-19 (l=9.50 m),Cuboid dai 9.50 m gap doi chieu dai xe con binh thuong (4.2-4.8 m); median_residual=8.5 px (LBL)
 sequence_04,6,90,cam01,P4,Xac nhan co no_support track 90 f4-11 (< 10 pts),Khung cuboid tai (22.0; -9.0) co 0 diem LiDAR va khong co xe tren anh; box ma (MDL/LBL)
+sequence_05,12,1,cam01,P2,Xac nhan co calib_step cam01 f12-19 tren xe do,Xe do track 1 lech 13.40 px (trung vi f12-19; truoc do f0-11 la 2.31 px)
+sequence_05,12,7,cam01,P2,So sanh xe chay voi xe do tren cam01 f12 (hold-out),Xe chay track 7 lech 12.41 px tuong duong xe do; xac nhan loi calibration 0.75 deg (SNS)
+sequence_05,15,3,cam03,P2,Xac nhan co implied_speed 95 m/s track 3 f14-15,Track 3 nhay tu (18.91; -6.07) sang (13.63; 1.77) doi cho voi track 8 (LBL)
+sequence_05,15,8,cam03,P2,Xac nhan co implied_speed 91 m/s track 8 f14-15,Track 8 nhay tu (14.28; 1.79) sang (18.88; -6.05); xac nhan ID swap 3 <-> 8 (LBL)

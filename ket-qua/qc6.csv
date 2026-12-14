@@ -11,3 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (xe c
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m f0-19) va xoa box ma track 90 (f4-11; 0 pts LiDAR)
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,0,0,,Release,
+sequence_05,cam01,12,khong,1,0,SNS,Rework,Hieu chinh lai calibration cam01 tu frame 12-19 (0.75 deg; xe do 13.40 px & xe chay 12.41 px)
+sequence_05,cam03,,khong,2,0,LBL,Rework,Tach ID swap track 3 <-> 8 tai frame 15 (implied_speed 95 va 91 m/s)
+sequence_05,cam05,,khong,0,0,,Release,

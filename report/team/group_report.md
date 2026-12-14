@@ -10,23 +10,26 @@
 
 - Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml` (`calib_deg = 0.5`, `calib_min_frames = 3`, `moving_px = 6.0`, `moving_speed_ms = 1.5`, `size_cv = 0.05`, `yaw_jump_deg = 90`, `v_max_car_ms = 30`, `no_support_frames = 3`).
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (8/8 cờ đúng, 0 cờ sai; `sequence_02` sạch thật với trung vị `1.60–3.06 px`).
-- Quỹ lượt mở ảnh đã dùng: `13 / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`, tối đa 3 lượt/track và 4 lượt/sequence).
+- Quỹ lượt mở ảnh đã dùng: `17 / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`, tối đa 3 lượt/track và 4 lượt/sequence).
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
 Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
 
-- Đợt thực hành này chỉ có 4 sequence (`sequence_01..04`), **không có `sequence_05`**; `ket-qua/flags_holdout.csv` giữ nguyên header rỗng (0 cờ).
+- Chạy **1 lần** trên `sequence_05` với bộ ngưỡng đã khóa, phát hiện **3 cờ** và xác nhận **3/3 đúng** (`4` lượt kiểm chứng):
+  - `calib_step` trên `cam01` frame `12–19` (`0.75°`): xe đỗ `13.40 px`, xe chạy `12.41 px` (f0–11 chỉ `2.31 px` / `2.08 px`) → **lệch calibration (`SNS`)**.
+  - `implied_speed` trên `track 3` (`95 m/s`) và `track 8` (`91 m/s`) tại frame `14–15`: tráo ID giữa `(18.91; -6.07)` và `(14.28; 1.79)` → **ID swap (`LBL`)**.
 
 ## 4. Quyết định bàn giao và điều kiện
 
 Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
 
-- **Release:** Toàn bộ `sequence_02` (`cam01`, `cam03`, `cam05`); `cam05` của `sequence_01`; phần cảm biến `cam01`/`cam03` của `sequence_03` và `sequence_04`.
+- **Release:** Toàn bộ `sequence_02` (`cam01`, `cam03`, `cam05`); `cam05` của `sequence_01` và `sequence_05`; phần cảm biến `cam01`/`cam03` của `sequence_03`, `sequence_04`, `cam03` của `sequence_05`.
 - **Rework:**
   - `sequence_01`: `cam03` từ frame 8–19 (`calib_step = 1.10 deg`, `SNS`) và `track 3` frame 10–19 (`size_drift +25%`, `LBL`).
   - `sequence_03`: `cam05` frame 0–9 (`moving_only = 9.7 px`, `SNS`/`PRC`), `track 2` frame 6–9 (`yaw_flip 180°`, `LBL`), `track 4 & 6` frame 11–12 (`implied_speed 84 m/s` ID swap, `LBL`).
   - `sequence_04`: `track 5` frame 0–19 (`l = 9.50 m`, `LBL`) và `track 90` frame 4–11 (`0` điểm LiDAR, `MDL`/`LBL`).
+  - `sequence_05`: `cam01` frame 12–19 (`calib_step = 0.75 deg`, `SNS`) và `track 3 & 8` frame 14–15 (`implied_speed 95/91 m/s` ID swap, `LBL`).
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 

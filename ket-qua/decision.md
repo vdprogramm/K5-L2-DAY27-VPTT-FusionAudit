@@ -11,6 +11,9 @@
 | sequence_03 | `cam01`, `cam03` (mặt cảm biến) | **Release** | `cam01`: đỗ `2.19 px`, chạy `1.71 px`; `cam03`: đỗ `2.05 px`, chạy `2.23 px` | — |
 | sequence_04 | `track 5` (f0–19), `track 90` (f4–11) | **Rework** (`LBL` / `MDL`) | `track 5` `l = 9.50 m` (`median_residual = 8.5 px`); `track 90` có `0` điểm LiDAR trong 8 frame | Sửa kích thước `track 5` về phạm vi xe con `[3.0, 6.0] m` và xóa box ma `track 90` |
 | sequence_04 | `cam01`, `cam03`, `cam05` (mặt cảm biến) | **Release** | Độ lệch trung vị xe đỗ/chạy mọi camera `1.79–3.08 px` | — |
+| sequence_05 | `cam01` từ frame 12–19 | **Rework** (`SNS`) | `calib_step = 0.75 deg`; xe đỗ `13.40 px`, xe chạy `12.41 px` (f0–11 chỉ `2.31 px` / `2.08 px`) | Hiệu chỉnh lại ngoại tham số `cam01` từ frame 12 về mức `< 0.5°` |
+| sequence_05 | `track 3 & 8` đoạn frame 14–15 | **Rework** (`LBL`) | `implied_speed = 95 m/s` (`track 3`) và `91 m/s` (`track 8`), tráo tọa độ `(18.91; -6.07) <-> (14.28; 1.79)` | Tách và gán lại đúng ID `track 3` và `track 8` từ frame 15 |
+| sequence_05 | `cam03`, `cam05` (mặt cảm biến) | **Release** | `cam03`: đỗ `2.29 px`, chạy `2.62 px`; `cam05`: đỗ `2.18 px`, chạy `2.09 px` | — |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.
