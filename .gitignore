@@ -1,0 +1,26 @@
+data/
+local/
+gold/
+coach_*
+*manifest*
+*.bin
+*.pcd
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.xml
+*.json
+*.csv
+!templates/*.csv
+!ket-qua/*.csv
+!ket-qua/*.json
+!ket-qua/tinh-nang/*.csv
+!ket-qua/tinh-nang/*.json
+.cvat-*credentials*
+__pycache__/
+.venv/
+
+# Public PandaSet CVAT captures for the README (no VinFast data)
+!docs/images/cvat/mot-frame-cvat-3d.png
+!docs/images/cvat/ba-camera-cung-thoi-diem.png
