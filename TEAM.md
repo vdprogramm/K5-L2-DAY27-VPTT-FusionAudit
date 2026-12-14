@@ -22,9 +22,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: `1..6` (tiêu biểu track `1`, tốc độ `0.58 m/s`, độ lệch hình chiếu frame 0: `0.96 px` trên `cam01`, `1.37 px` trên `cam05`)
+- Xe đỗ track: `1..6` (tiêu biểu track `1` trên `cam01`/`cam05` tốc độ `0.58 m/s`, độ lệch frame 0: `0.96 px` trên `cam01`, `1.37 px` trên `cam05`; trên `cam03` quan sát các xe đỗ `2, 4, 5, 6`, tiêu biểu track `2` tốc độ `0.57 m/s`, độ lệch frame 0: `1.07 px`)
 - Xe chạy track: `7..10` (tiêu biểu track `7`, tốc độ `13.05 m/s`, độ lệch hình chiếu frame 0: `0.78 px` trên `cam01`, `2.95 px` trên `cam03`, `2.27 px` trên `cam05`)
-- Nhân chứng đang bất đồng (nếu có): Không có bất đồng tại frame 0 (`sequence_01`): cả 3 nhân chứng (điểm LiDAR, ảnh camera 2D, hình chiếu cuboid 3D) đều khớp trong khoảng `0.34–3.43 px` trên cả 3 camera `cam01`, `cam03`, `cam05`.
+- Nhân chứng đang bất đồng (nếu có): Không có bất đồng tại frame 0 (`sequence_01`): cả 3 nhân chứng (điểm LiDAR, ảnh camera 2D, hình chiếu cuboid 3D) đều khớp trong khoảng `0.34–3.43 px` trên cả 3 camera `cam01`, `cam03`, `cam05`. Task CVAT `D27-VPTT-seq01` đã được nạp 20 frame × 3 camera + 10 track 3D; trên CVAT local `v2.82.1` đã chiếu trực tiếp bằng extension `CVAT Lạc Hồng Dark & LiDAR Pro v1.5.0`.
 
 ## Cá nhân
 

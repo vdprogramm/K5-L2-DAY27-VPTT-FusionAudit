@@ -1,7 +1,7 @@
 seq,frame,track_id,cam,reviewer,reason,finding
-sequence_01,7,1,cam03,P1,Kiem moc truoc buoc nhay calib_step cam03 (f8-19),Xe do track 1 khop 1.37 px (trung vi f0-7); chua lech calib
-sequence_01,10,1,cam03,P1,Xac nhan co calib_step cam03 f8-19 tren xe do,Xe do track 1 lech ~18.7 px (trung vi f8-19); cung muc lech voi xe chay
-sequence_01,10,7,cam03,P1,So sanh xe chay voi xe do tren cam03 f10 de tach calib vs sync,Xe chay track 7 lech ~20.5 px tuong duong xe do; xac nhan loi calibration (SNS)
+sequence_01,7,2,cam03,P1,Kiem moc truoc buoc nhay calib_step cam03 (f8-19),Xe do track 2 khop 0.79 px (trung vi nhom xe do 2/4/5/6 f0-7: 1.37 px); chua lech calib
+sequence_01,10,2,cam03,P1,Xac nhan co calib_step cam03 f8-19 tren xe do,Xe do track 2 lech 17.74 px (trung vi xe do f8-19: 18.71 px); cung muc lech voi xe chay
+sequence_01,10,7,cam03,P1,So sanh xe chay voi xe do tren cam03 f10 de tach calib vs sync,Xe chay track 7 lech 20.53 px tuong duong xe do track 2 (17.74 px); xac nhan loi calibration 1.10 deg (SNS)
 sequence_01,10,3,cam01,P1,Xac nhan co size_drift track 3 f10-19 (25%),Chieu dai cuboid tang tu 4.35 m (f0-9) len 5.44 m (f10-19); duoi box vuot qua than xe (LBL)
 sequence_02,10,1,cam01,P2,Kiem mau sequence_02 sach (0 co) voi xe do,Track 1 khop (trung vi cam01 xe do 1.70 px); khong thay lech calib/sync
 sequence_02,10,7,cam05,P2,Kiem mau sequence_02 sach (0 co) voi xe chay,Track 7 khop (trung vi cam05 xe chay 2.50 px); khong thay lech dong bo

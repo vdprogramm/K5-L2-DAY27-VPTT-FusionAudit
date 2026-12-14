@@ -32,4 +32,5 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
 - Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md` (đủ 4 thành viên `P1..P4`).
-- Phần nâng cao Nhánh B: đã bổ sung 2 luật `floating` và `point_drop` trong `scripts/fusion_checks_l2.py` và bảng độ lệch trung vị xe đỗ / xe chạy theo từng camera trong `ket-qua/check_report.md`.
+- Phần nâng cao Nhánh B: đã bổ sung 2 luật `floating` và `point_drop` trong `scripts/fusion_checks_l2.py`, bảng độ lệch trung vị xe đỗ / xe chạy theo từng camera trong `ket-qua/check_report.md`, và kiểm thử sửa lỗi LBL `size_drift` (`sequence_01` `track 3` f10–19: `l: 5.44 -> 4.35 m`, `size_cv: 0.1111 -> 0.0`, `median_residual: 3.7 -> 2.2 px`, cờ `size_drift` biến mất).
+- Điểm cộng Xưởng tính năng CVAT (+10): xem [ket-qua/cvat_features.md](../../ket-qua/cvat_features.md) và bộ công cụ chạy lại `ket-qua/tinh-nang/fusion_audit_pack.py` + `ket-qua/tinh-nang/audit_dashboard.html` (kèm nâng cấp extension `CVAT Lạc Hồng Dark & LiDAR Pro v1.5.0` chiếu cuboid 3D theo từng frame cho CVAT `v2.82.1`).
