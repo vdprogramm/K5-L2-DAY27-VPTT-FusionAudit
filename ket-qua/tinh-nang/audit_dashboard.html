@@ -41,8 +41,8 @@
   <div class="sub">Tổng hợp số liệu trên <code>sequence_01..04</code> (chỉ chứa số tổng hợp, không có ảnh/PCD/nhãn gốc) · Tương thích nạp 1-click vào extension <code>CVAT Lạc Hồng Dark &amp; LiDAR Pro v1.5.0</code>.</div>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">8 / 8</div><div class="lbl">Cờ lỗi bắt được (precision 8/8)</div></div>
-    <div class="kpi"><div class="num">7 / 80</div><div class="lbl">Frame phải mở để xác nhận đủ 8 cờ (giảm 91.2%)</div></div>
+    <div class="kpi"><div class="num">8 / 8</div><div class="lbl">Cờ lỗi phát hiện trên sequence_01..04 (8/8 đã xác nhận đúng)</div></div>
+    <div class="kpi"><div class="num">8 / 80</div><div class="lbl">Frame cần duyệt trên Seq 01–04 (7 frame cờ + 1 frame seq 02 sạch, giảm 90.0%)</div></div>
     <div class="kpi"><div class="num">13 / 30</div><div class="lbl">Lượt mở ảnh tối ưu (gồm cả kiểm chứng seq 02 sạch, giảm 94.6% so với 240 khung cam)</div></div>
     <div class="kpi"><div class="num">100%</div><div class="lbl">Ứng viên được lọc khả kiến (loại lỗi mở track nằm ngoài góc nhìn camera)</div></div>
   </div>
@@ -113,7 +113,7 @@
             <h2>sequence_04</h2>
             <span class="meta">11 tracks · 20 frames · 2 cờ</span>
           </div>
-          <div class="flag-line">Cờ phát hiện: <code>size_plausible</code> (T5 f0–19: l=9.50 w=1.77 h=1.50), <code>no_support</code> (T90 f4–11: < 10 pts)</div>
+          <div class="flag-line">Cờ phát hiện: <code>size_plausible</code> (T5 f0–19: l=9.50 w=1.77 h=1.50), <code>no_support</code> (T90 f4–11: &lt; 10 pts)</div>
           <h3>1. Đèn tín hiệu Camera (độ lệch trung vị px theo frame × camera)</h3>
           <div class="scroll-x">
             <table class="grid">

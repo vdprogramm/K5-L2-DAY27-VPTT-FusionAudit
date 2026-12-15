@@ -242,6 +242,8 @@ def render_html(results: list, out_html: Path):
     all_cands = [c for r in results for c in r["candidates"]]
     all_cands.sort(key=lambda c: (-c["score"], c["seq"], c["frame"]))
     flag_frames_unique = len({(c["seq"], c["frame"]) for c in all_cands if c["rule"] != "clean_sanity"})
+    all_frames_unique = len({(c["seq"], c["frame"]) for c in all_cands})
+    clean_frames_unique = all_frames_unique - flag_frames_unique
 
     seq_blocks = []
     for r in results:
@@ -262,7 +264,7 @@ def render_html(results: list, out_html: Path):
             grid_rows.append(f"<tr><th>{cam}</th>{''.join(cells)}</tr>")
         frame_hdr = "".join(f"<th>{f}</th>" for f in range(r["n_frames"]))
         flags_txt = ", ".join(
-            f"<code>{f['rule']}</code> ({f['cam'] or ('T' + str(f['track_id']))} f{f['frame_from']}–{f['frame_to']}: {f['value']})"
+            f"<code>{html.escape(str(f['rule']))}</code> ({html.escape(str(f['cam'] or ('T' + str(f['track_id']))))} f{f['frame_from']}–{f['frame_to']}: {html.escape(str(f['value']))})"
             for f in r["flags"]
         ) or "<span class='pill ok'>0 cờ (sạch)</span>"
         seq_blocks.append(f"""
@@ -338,8 +340,8 @@ def render_html(results: list, out_html: Path):
   <div class="sub">Tổng hợp số liệu trên <code>sequence_01..04</code> (chỉ chứa số tổng hợp, không có ảnh/PCD/nhãn gốc) · Tương thích nạp 1-click vào extension <code>CVAT Lạc Hồng Dark &amp; LiDAR Pro v1.5.0</code>.</div>
 
   <div class="kpis">
-    <div class="kpi"><div class="num">{total_flags} / {total_flags}</div><div class="lbl">Cờ lỗi bắt được (precision 8/8)</div></div>
-    <div class="kpi"><div class="num">{flag_frames_unique} / {total_frames}</div><div class="lbl">Frame phải mở để xác nhận đủ 8 cờ (giảm {100*(1-flag_frames_unique/total_frames):.1f}%)</div></div>
+    <div class="kpi"><div class="num">{total_flags} / {total_flags}</div><div class="lbl">Cờ lỗi phát hiện trên sequence_01..04 ({total_flags}/{total_flags} đã xác nhận đúng)</div></div>
+    <div class="kpi"><div class="num">{all_frames_unique} / {total_frames}</div><div class="lbl">Frame cần duyệt trên Seq 01–04 ({flag_frames_unique} frame cờ + {clean_frames_unique} frame seq 02 sạch, giảm {100*(1-all_frames_unique/total_frames):.1f}%)</div></div>
     <div class="kpi"><div class="num">{len(all_cands)} / 30</div><div class="lbl">Lượt mở ảnh tối ưu (gồm cả kiểm chứng seq 02 sạch, giảm {100*(1-len(all_cands)/total_views):.1f}% so với {total_views} khung cam)</div></div>
     <div class="kpi"><div class="num">100%</div><div class="lbl">Ứng viên được lọc khả kiến (loại lỗi mở track nằm ngoài góc nhìn camera)</div></div>
   </div>

@@ -16,7 +16,7 @@
 
 ## Sequence sạch và kiểm tra độ chặt ngưỡng
 
-- **`sequence_02` (0 cờ):** Toàn bộ 10 track có `size_cv = 0.0`, `max_yaw_jump_deg = 0.0°`, `speed_ms <= 13.06 m/s`, và độ lệch hình chiếu trung vị mọi camera đều dưới `3.06 px` (`<= 0.18°`), chênh lệch `xe chạy − xe đỗ` tối đa `1.46 px`. Hai lượt mở kiểm chứng trên `cam01` (xe đỗ track 1: `1.70 px`) và `cam05` (xe chạy track 7: `2.50 px`) xác nhận sequence sạch thật, **không phải do ngưỡng quá lỏng**; do đó nhóm **giữ nguyên bộ ngưỡng** (`calib_min_frames = 3`, `moving_px = 6.0`, `size_cv = 0.05`) mà không nới hay siết thêm.
+- **`sequence_02` (0 cờ):** Toàn bộ 10 track có `size_cv = 0.0`, `max_yaw_jump_deg = 0.0°`, `speed_ms <= 13.06 m/s`, và độ lệch hình chiếu trung vị mọi camera đều dưới `3.06 px` (`<= 0.18°`), chênh lệch `xe chạy − xe đỗ` tối đa `1.46 px`. Hai lượt mở kiểm chứng trên `cam01` (xe đỗ track 2: `1.61 px`, trung vị `1.70 px`) và `cam05` (xe chạy track 7: `1.97 px`, trung vị `2.50 px`) xác nhận sequence sạch thật, **không phải do ngưỡng quá lỏng**; do đó nhóm **giữ nguyên bộ ngưỡng** (`calib_min_frames = 3`, `moving_px = 6.0`, `size_cv = 0.05`) mà không nới hay siết thêm.
 
 ## Bảng độ lệch trung vị xe đỗ / xe chạy theo camera (Nhánh B)
 
@@ -39,3 +39,13 @@
 
 - **Calibration (`sequence_01`, `cam03`, frame 8–19):** Xe đỗ (nhóm track `2, 4, 5, 6` khả kiến trên `cam03`) lệch `18.71 px` (tăng vọt từ `1.37 px` ở f0–7) và xe chạy lệch `20.53 px` (tăng từ `2.89 px`). Cả hai nhóm lệch gần như nhau (~19 px ≈ `1.10°` với `fx = 1000 px`), đặc trưng của **lệch ngoại tham số camera (`SNS`)**.
 - **Đồng bộ thời gian (`sequence_03`, `cam05`, frame 0–9):** Xe đỗ khớp ảnh với trung vị `1.93 px`, trong khi xe chạy lệch `12.48 px` (hiệu hai trung vị gộp f0–9 là `+10.55 px`; trung vị của hiệu `moving − static` tính từng frame trong `moving_only` là `9.7 px`). Độ lệch chỉ xuất hiện ở xe di chuyển nên là **lệch đồng bộ thời gian (`SNS` / `PRC`)**.
+
+## Đối chiếu Hold-out `sequence_05` (chạy 1 lần sau tag `lock-d27`)
+
+- **Precision hold-out:** `3/3` cờ đúng (`0` cờ sai; `4` lượt mở ảnh xác nhận trong `ket-qua/audit_log.csv` — tổng toàn đợt `17/30` lượt).
+
+| Camera | Trung vị xe đỗ (px) | Trung vị xe chạy (px) | Cờ & Kiểm chứng | Kết luận |
+| --- | ---: | ---: | --- | --- |
+| `cam01` | `2.31` (f0–11) → `13.40` (f12–19) | `2.08` (f0–11) → `12.41` (f12–19) | `calib_step` f12–19 (`0.75°`, `1/1` đúng) | **Lệch calibration** từ f12 (`SNS`) |
+| `cam03` | `2.29` | `2.62` | `implied_speed` `T3` (`95 m/s`) & `T8` (`91 m/s`) f14–15 (`2/2` đúng, tráo `(18.91; -6.07) ↔ (14.28; 1.79)`) | **Sạch cảm biến** · **ID swap `LBL`** tại f15 |
+| `cam05` | `2.18` | `2.09` | `0` cờ | **Sạch** |
