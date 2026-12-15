@@ -93,4 +93,4 @@ python ket-qua/tinh-nang/fusion_audit_pack.py --data data --thresholds ket-qua/t
 
 **Dùng AI?** Có: dùng trợ lý AI hỗ trợ rà soát mã nguồn `fusion_checks_l2.py`, viết `fusion_audit_pack.py` và mở rộng module Day 27 trong `cvat-pro-extension` (chỉ đưa mã nguồn và số liệu tổng hợp, tuyệt đối không đưa ảnh dữ liệu). Nhóm kiểm chứng lại toàn bộ bằng cách: (1) đối chiếu từng con số trung vị px và khả kiến camera trực tiếp bằng script trên `sequence_01..04`, (2) kiểm thử cú pháp JS (`node --check`) & đóng gói lại extension MV3, (3) chạy `python -m labkit --checkpoint flags` và `python tests/test_labkit.py`.
 
-**Tốn lượt mở ảnh?** Không: `fusion_audit_pack.py` và dashboard chỉ tính trên số liệu/hình chiếu (0 lượt). Mọi lượt mở ảnh xác nhận thật trong CVAT đều đã ghi đủ trong `ket-qua/audit_log.csv` (`13/30` lượt).
+**Tốn lượt mở ảnh?** Không: `fusion_audit_pack.py` và dashboard chỉ tính trên số liệu/hình chiếu (0 lượt). Mọi lượt mở ảnh xác nhận thật trong CVAT đều đã ghi đủ trong `ket-qua/audit_log.csv` (`13/30` lượt cho `sequence_01..04`; tổng toàn đợt kèm hold-out `sequence_05` là `17/30` lượt).

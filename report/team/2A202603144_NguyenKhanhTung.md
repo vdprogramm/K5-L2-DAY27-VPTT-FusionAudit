@@ -16,7 +16,7 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: `ket-qua/audit_log.csv` (quản lý toàn bộ `13 / 30` lượt, trực tiếp kiểm 5 lượt trên `sequence_03`), `ket-qua/flags_03.csv` (4/4 cờ đúng), `ket-qua/present.pdf` (5 slide).
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: `ket-qua/audit_log.csv` (quản lý toàn bộ `17 / 30` lượt gồm cả `sequence_05`, trực tiếp kiểm 5 lượt trên `sequence_03`), `ket-qua/flags_03.csv` (4/4 cờ đúng), `ket-qua/present.pdf` (6 slide gồm 5 slide chính + 1 slide demo điểm cộng).
 
 ## 4. Exit ticket (3 câu)
 
